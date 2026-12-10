@@ -27,7 +27,7 @@
 Distributed under the permissive **MIT License**, FatturaFacile avoids vendor lock-in and targets the European market, with a focus on Italy and Switzerland.
 
 ### Available today
-- **Quotes and invoices** on the web ERP ([demo](https://demo.fatturafacile.eu)), backed by the Laravel API.
+- **Quotes and invoices** on the web ERP ([demo](https://demo.fatturafacile.eu)), backed by the PHP API.
 - **Italy (IT):** FatturaPA XML generation and SDI transmission tracking, with an SDI channel/gateway integration in the API. Related tax handling (split payment, withholding tax, virtual stamp duty) is modelled in the invoicing code.
 - **Switzerland (CH):** Swiss QR-bill (SIX v2.2) generation, QR-IBAN and SCOR/QRR references, and ISO 20022 messages (`pain.001`, `camt.053`, `camt.054`) in treasury.
 - **Platform:** row-level multi-tenancy (`X-Tenant-Id`), role-based permissions, TOTP two-factor authentication, OpenID Connect single sign-on (SAML is not supported), an append-only audit ledger, quadrilingual UI (`it`, `en`, `de`, `fr`) and an OpenAPI 3.1 specification.
@@ -69,7 +69,7 @@ graph TD
     end
 
     subgraph ServiceLayer ["Backend & Core API Gateway"]
-        API["web-api<br/><i>Laravel 13 &bull; PHP 8.6 &bull; Sanctum &bull; 100+ modules</i>"]:::service
+        API["web-api<br/><i>PHP 8.6 &bull; Sanctum &bull; 100+ modules</i>"]:::service
     end
 
     subgraph DataStorage ["Data & Enterprise Persistence"]
@@ -98,7 +98,7 @@ graph TD
 
 | Repository / Folder | Role & Purpose | Primary Tech Stack | Key Architectural Features |
 | :--- | :--- | :--- | :--- |
-| **[`web-api/`](https://github.com/FatturaFacile/web-api)** | Central Multi-Tenant Enterprise ERP Backend | **PHP 8.6**, **Laravel 13**, PostgreSQL 16+ / SQLite, Redis, Laravel Sanctum, Spatie Permission | Modular Clean Architecture / DDD across more than 100 module folders in `modules/` (for example `02_CRM`, `05_Invoicing`, `06_SDI`, `13_Procurement`, `14_Inventory`, `22_GeneralLedger`, `24_Treasury`), `/api/v1` REST API, row-level multi-tenancy (`TenantScope`), transactional Outbox pattern, SHA-256 audit ledger, TOTP 2FA, OpenID Connect SSO and SCIM, and an OpenAPI 3.1 specification. Module maturity varies. Default branch: `dev`. |
+| **[`web-api/`](https://github.com/FatturaFacile/web-api)** | Central Multi-Tenant Enterprise ERP Backend | **PHP 8.6**, PostgreSQL 16+ / SQLite, Redis, Sanctum, Spatie Permission | Modular Clean Architecture / DDD across more than 100 module folders in `modules/` (for example `02_CRM`, `05_Invoicing`, `06_SDI`, `13_Procurement`, `14_Inventory`, `22_GeneralLedger`, `24_Treasury`), `/api/v1` REST API, row-level multi-tenancy (`TenantScope`), transactional Outbox pattern, SHA-256 audit ledger, TOTP 2FA, OpenID Connect SSO and SCIM, and an OpenAPI 3.1 specification. Module maturity varies. Default branch: `dev`. |
 | **[`web-frontend/`](https://github.com/FatturaFacile/web-frontend)** | Web ERP Single-Page Application (the main client; powers the [demo](https://demo.fatturafacile.eu)) | **Angular 22**, **TypeScript 6.0**, **NG-ZORRO** (Ant Design), `@ngrx/signals`, RxJS, Less/SCSS | 100% Standalone components, OnPush change detection, native control flow (`@if`, `@for`), dual-jurisdiction toggle (IT/CH), quad-lingual i18n (`it`, `en`, `de`, `fr`), Swiss QR-Bill generator, Italian SDI transmission tracking, dual ledger (Libro Giornale / Swiss KMU) and a PWA service worker. Default branch: `dev`. |
 | **[`web-frontend-inglorious/`](https://github.com/FatturaFacile/web-frontend-inglorious)** | Lightweight ECS-Based Web ERP Client (experimental alternative to `web-frontend`) | **Inglorious Web**, **TypeScript**, **lit-html**, **Vite**, `@inglorious/store`, `@inglorious/ui` | High-performance alternative client built on Entity-Component-System (ECS) principles; port of the Angular client that uses the same backend API and translations while shipping about a fifth of the initial JavaScript/CSS (see its `BENCHMARKS.md`). |
 | **[`desktop/`](https://github.com/FatturaFacile/desktop)** | Offline-First Windows ERP (in development) | **.NET 11** (C# Preview), **WPF**, **SQLite**, Entity Framework Core 11, Syncfusion WPF (`FluentDark`), CommunityToolkit.Mvvm | Strict Clean Architecture with **ZERO Tactical DDD Mandate** (pure POCO entities, MediatR CQRS handlers, localized Country Strategies for CH/IT), row-level SQLite multi-tenancy, Windows Hello biometric/PIN authentication (`UserConsentVerifier`), AES-GCM field encryption via DPAPI, Inno Setup installer, and offline-first data sovereignty. |
@@ -123,7 +123,7 @@ sequenceDiagram
     participant UI as Web Frontend (Angular / Inglorious)
     participant Desk as Desktop Client (WPF, in development)
     participant Mob as Mobile App (Flutter, early stage)
-    participant API as Core Web API (Laravel 13)
+    participant API as Core Web API (PHP)
     participant DB as Enterprise DB (PostgreSQL)
 
     Note over Desk: Local-First Offline Mode (SQLite)
@@ -150,7 +150,7 @@ sequenceDiagram
 ### Integration Contracts & Protocol Highlights
 
 1. **Authentication & Multi-Tenant Context:**
-   - **Web Single-Page Apps (`web-frontend`, `web-frontend-inglorious`):** Authenticate via Laravel Sanctum stateful cookie authentication. Dev proxy configurations forward `/api` and `/sanctum` from `localhost:4200` to the API backend, ensuring first-party cookie context.
+   - **Web Single-Page Apps (`web-frontend`, `web-frontend-inglorious`):** Authenticate via Sanctum stateful cookie authentication. Dev proxy configurations forward `/api` and `/sanctum` from `localhost:4200` to the API backend, ensuring first-party cookie context.
    - **Mobile Client (`mobile`, planned):** Will connect to `/api/v1` using Sanctum personal access Bearer tokens (`Authorization: Bearer <token>`).
    - **Tenant Scoping:** Every authenticated request must supply the active tenant UUID via the `X-Tenant-Id` header (or rely on the user's primary assigned tenant). Models in the database automatically enforce `WHERE tenant_id = ?`.
 2. **Offline-First & Local Storage:**
@@ -278,7 +278,7 @@ Whether you are an experienced professional or a student looking for real-world 
 
 ## 👥 We're Looking For
 
-- Laravel / PHP Developers
+- PHP Developers
 - Angular Developers
 - Flutter Developers
 - .NET Developers
