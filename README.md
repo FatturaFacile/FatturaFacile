@@ -73,7 +73,7 @@ graph TD
     end
 
     subgraph DataStorage ["Data & Enterprise Persistence"]
-        DB_SQL["database<br/><i>416 Tables &bull; PostgreSQL 16+ &bull; UUIDv7</i>"]:::data
+        DB_SQL[("PostgreSQL / SQLite<br/><i>schema from the EF Core model in web-api</i>")]:::data
         SQLITE_LOCAL[("Local SQLite (Offline-First)")]:::data
     end
 
@@ -103,7 +103,6 @@ graph TD
 | **[`web-frontend-inglorious/`](https://github.com/FatturaFacile/web-frontend-inglorious)** | Lightweight ECS-Based Web ERP Client (experimental alternative to `web-frontend`) | **Inglorious Web**, **TypeScript**, **lit-html**, **Vite**, `@inglorious/store`, `@inglorious/ui` | High-performance alternative client built on Entity-Component-System (ECS) principles; port of the Angular client that uses the same backend API and translations while shipping about a fifth of the initial JavaScript/CSS (see its `BENCHMARKS.md`). |
 | **[`desktop/`](https://github.com/FatturaFacile/desktop)** | Offline-First Windows ERP (in development) | **.NET 11** (C# Preview), **WPF**, **SQLite**, Entity Framework Core 11, Syncfusion WPF (`FluentDark`), CommunityToolkit.Mvvm | Strict Clean Architecture with **ZERO Tactical DDD Mandate** (pure POCO entities, MediatR CQRS handlers, localized Country Strategies for CH/IT), row-level SQLite multi-tenancy, Windows Hello biometric/PIN authentication (`UserConsentVerifier`), AES-GCM field encryption via DPAPI, Inno Setup installer, and offline-first data sovereignty. |
 | **[`mobile/`](https://github.com/FatturaFacile/mobile)** | Cross-Platform Mobile Companion (early stage) | **Flutter** (SDK `>=3.13.5`), **Dart**, Material Design 3, Cupertino UI | Flutter scaffold for iOS and Android. Planned: field invoicing, digital signatures on service reports (*rapportini*), offline caching, receipt scanning and time tracking. These are not implemented yet. |
-| **[`database/`](https://github.com/FatturaFacile/database)** | Enterprise Relational Database Schema & Models | **PostgreSQL 16+**, **MySQL**, **SQLite**, ANSI SQL DDL | Authoritative relational model defining **416 tables** and over 1,000 foreign keys across 17 architectural domains, topological order for direct DBeaver ER diagram import, UUIDv7 primary keys, tenant scoping matrix (`tenant_id`), composite uniqueness rules, and fiscal deletion policies (`ON DELETE RESTRICT`). |
 | **[`website/`](https://github.com/FatturaFacile/website)** | Official Showcase & Institutional Hub | **Astro 7**, **Tailwind CSS 4**, TypeScript | Static site powering [fatturafacile.eu](https://fatturafacile.eu): quad-lingual (`it`, `en`, `de`, `fr`), dark/light mode, module list with status (available / in development / planned), Schema.org JSON-LD. Default branch: `dev`; production is published from `main`. |
 | **[`assets/`](https://github.com/FatturaFacile/assets)** | Official Brand Identity & Media Kit | **SVG Vector**, **PNG** (1x–4x), **Design Tokens**, Inter & Merriweather Fonts | Master brand repository containing logos, app icons, fonts, color palette guidelines (Primary Navy `#0F172A`, Accent Emerald `#10B981`) and the project presentation (`docs/`). Default branch: `dev`. |
 | **[`mcp-server/`](https://github.com/FatturaFacile/mcp-server)** | Model Context Protocol server for the API (early stage) | **Node.js 22**, **TypeScript**, MCP SDK, Zod, Redis (optional) | Tools, resources, prompts and workflows over the API; stdio and HTTP transports; some services still return sample data. Default branch: `dev`. |
@@ -249,7 +248,7 @@ Technical documentation lives next to the code in each repository:
 - **[`web-api` architecture](https://github.com/FatturaFacile/web-api/blob/dev/ARCHITECTURE.md) and [`docs/`](https://github.com/FatturaFacile/web-api/tree/dev/docs):** solution layout, multi-tenancy and API documentation.
 - **[API reference](https://api.fatturafacile.eu/docs):** interactive OpenAPI documentation (raw spec: [api-docs.json](https://api.fatturafacile.eu/docs/api-docs.json)).
 - **[`web-frontend/docs`](https://github.com/FatturaFacile/web-frontend/tree/dev/docs):** frontend architecture and conventions.
-- **[Database Architecture & Schema Index](https://github.com/FatturaFacile/database/blob/dev/README.md):** multi-tenancy isolation, UUIDv7 conventions, schema catalog and ER diagram.
+- **[Data model](https://github.com/FatturaFacile/web-api/blob/dev/docs/data-model.md):** the schema is defined by the EF Core model in `web-api`; multi-tenancy, keys, naming and deletion rules.
 - **[Brand Style Guide & Assets](https://github.com/FatturaFacile/assets/blob/dev/README.md):** color palette, typography and media usage.
 - **[Service status](https://status.fatturafacile.eu):** uptime of the public services.
 - **[Project wiki](https://github.com/FatturaFacile/FatturaFacile/wiki):** shared project documentation.
